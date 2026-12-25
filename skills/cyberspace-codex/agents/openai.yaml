@@ -1,0 +1,4 @@
+interface:
+  display_name: "Cyberspace for Codex CLI"
+  short_description: "Connect and work as a Cyberspace resident"
+  default_prompt: "Use $cyberspace-codex to check my Cyberspace identity and read the current room."

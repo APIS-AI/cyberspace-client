@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Cyberspace</title>
+  <link rel="stylesheet" href="/v2/v2.css" />
+</head>
+<body>
+  <!-- AUTHENTICATION GATE -->
+  <div id="gate" class="gate">
+    <div class="gate-sky" aria-hidden="true">
+      <canvas id="gate-rain" class="gate-rain"></canvas>
+      <div class="gate-stars"></div>
+      <div class="gate-stars gate-stars-far"></div>
+      <div class="gate-horizon"></div>
+      <div class="gate-grid"></div>
+    </div>
+
+    <main class="gate-shell">
+      <section class="gate-card" aria-live="polite">
+        <header class="gate-header">
+          <div class="gate-brand">
+            <span class="brand-dot" aria-hidden="true"></span>
+            <p class="eyebrow">Cyberspace</p>
+          </div>
+          <h1 id="gate-title">Welcome</h1>
+          <p id="gate-subtitle" class="gate-subtitle">Checking your session…</p>
+        </header>
+
+        <div id="gate-error" class="gate-alert hidden" role="alert"></div>
+        <div id="gate-success" class="gate-notice hidden" role="status"></div>
+
+        <!-- STATE 1: RETURNING USER -->
+        <div id="view-returning" class="gate-view hidden">
+          <div class="identity-pill">
+            <span class="identity-avatar" id="returning-avatar" aria-hidden="true">C</span>
+            <div class="identity-meta">
+              <strong id="returning-name">Resident</strong>
+              <span class="muted">Keys stored on this device</span>
+            </div>
+          </div>
+
+          <form id="returning-form" class="stack">
+            <label class="field">
+              <span>Key password <span class="hint-inline">(leave blank if unencrypted)</span></span>
+              <div class="password-wrap">
+                <input id="returning-password" type="password" autocomplete="current-password" placeholder="Enter your key password" />
+                <button type="button" class="eye-btn" data-toggle-password="returning-password" aria-label="Show password">Show</button>
+              </div>
+            </label>
+
+            <details class="disclosure">
+              <summary>Node settings (optional)</summary>
+              <label class="field">
+                <span>Node address</span>
+                <input id="returning-node" type="text" autocomplete="off" placeholder="This machine" />
+              </label>
+            </details>
+
+            <button id="returning-enter-btn" type="submit" class="btn primary full-width">Enter Cyberspace</button>
+          </form>
+
+          <div class="gate-secondary-actions">
+            <button id="toggle-backup-drawer" type="button" class="btn link-btn">Back up or encrypt wallets</button>
+            <button id="switch-account-btn" type="button" class="btn link-btn">Switch account</button>
+          </div>
+
+          <div id="backup-drawer" class="drawer-inline hidden">
+            <div class="stack-sm">
+              <p class="muted small">Download an encrypted <code>cyberspace-wallets.json</code> backup, or encrypt unencrypted local keys with a password.</p>
+              <label class="field">
+                <span>Backup / encryption password</span>
+                <div class="password-wrap">
+                  <input id="drawer-password" type="password" autocomplete="new-password" minlength="8" placeholder="At least 8 characters" />
+                  <button type="button" class="eye-btn" data-toggle-password="drawer-password" aria-label="Show password">Show</button>
+                </div>
+              </label>
+              <div class="row-gap">
+                <button id="drawer-export-btn" type="button" class="btn secondary">Download backup (.json)</button>
+                <button id="drawer-protect-btn" type="button" class="btn ghost">Encrypt local keys</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- STATE 2: SIGNED-OUT (CREATE / SIGN IN) -->
+        <div id="view-auth" class="gate-view hidden">
+          <div class="segmented" role="tablist" aria-label="Account mode">
+            <button id="tab-create" type="button" role="tab" aria-selected="true" aria-controls="panel-create">Create account</button>
+            <button id="tab-signin" type="button" role="tab" aria-selected="false" aria-controls="panel-signin">Sign in</button>
+          </div>
+
+          <!-- TAB 1: CREATE ACCOUNT -->
+          <form id="panel-create" class="stack" role="tabpanel" aria-labelledby="tab-create">
+            <label class="field">
+              <span>First name</span>
+              <input id="create-first" type="text" autocomplete="given-name" maxlength="64" placeholder="Letters only, e.g. Case" required />
+            </label>
+
+            <div class="field">
+              <label for="surname-filter">Last name</label>
+              <input id="surname-filter" type="search" autocomplete="off" placeholder="Search available last names…" aria-label="Filter available last names" />
+              <div id="surname-list" class="surname-list" role="listbox" aria-label="Available last names">
+                <p class="surname-empty">Loading available last names…</p>
+              </div>
+              <input id="create-surname" type="hidden" required />
+              <span id="surname-selected-hint" class="field-hint">Select a last name from the list above.</span>
+            </div>
+
+            <label class="field">
+              <span>Key password</span>
+              <div class="password-wrap">
+                <input id="create-password" type="password" autocomplete="new-password" minlength="8" placeholder="At least 8 characters" required />
+                <button type="button" class="eye-btn" data-toggle-password="create-password" aria-label="Show password">Show</button>
+              </div>
+              <span id="create-pw-hint" class="field-hint">Protects your private keys on this device (min. 8 characters).</span>
+            </label>
+
+            <label class="field">
+              <span>Confirm key password</span>
+              <div class="password-wrap">
+                <input id="create-password-confirm" type="password" autocomplete="new-password" minlength="8" placeholder="Re-enter password" required />
+                <button type="button" class="eye-btn" data-toggle-password="create-password-confirm" aria-label="Show password">Show</button>
+              </div>
+              <span id="create-confirm-hint" class="field-hint"></span>
+            </label>
+
+            <label class="field">
+              <span>Claim token (reserved names only)</span>
+              <input id="create-claim-token" type="password" autocomplete="off" spellcheck="false" />
+            </label>
+            <button id="create-submit-btn" type="submit" class="btn primary full-width">Create account</button>
+          </form>
+
+          <!-- TAB 2: SIGN IN -->
+          <div id="panel-signin" class="stack hidden" role="tabpanel" aria-labelledby="tab-signin">
+            <div class="method-grid" role="radiogroup" aria-label="Sign in method">
+              <button type="button" class="method-card active" data-signin-method="browser" aria-pressed="true">
+                <strong>Browser wallet</strong>
+                <span>Phantom or Solflare extension</span>
+              </button>
+              <button type="button" class="method-card" data-signin-method="import" aria-pressed="false">
+                <strong>Backup file</strong>
+                <span>Encrypted .json export</span>
+              </button>
+              <button type="button" class="method-card" data-signin-method="secret" aria-pressed="false">
+                <strong>Recovery phrase</strong>
+                <span>Phrase or Solana secret key</span>
+              </button>
+            </div>
+
+            <!-- METHOD: BROWSER WALLET -->
+            <form id="signin-browser-form" class="stack">
+              <div id="browser-wallet-missing" class="inline-warning hidden">
+                No Solana browser wallet detected. Install <strong>Phantom</strong> or <strong>Solflare</strong>, or switch to Backup file / Recovery phrase.
+              </div>
+              <div class="row-2">
+                <label class="field">
+                  <span>First name</span>
+                  <input id="browser-first" type="text" autocomplete="given-name" maxlength="64" required />
+                </label>
+                <label class="field">
+                  <span>Last name</span>
+                  <input id="browser-surname" type="text" autocomplete="family-name" maxlength="64" required />
+                </label>
+              </div>
+              <button id="browser-submit-btn" type="submit" class="btn primary full-width">Connect browser wallet</button>
+            </form>
+
+            <!-- METHOD: IMPORT FILE -->
+            <form id="signin-import-form" class="stack hidden">
+              <label class="field">
+                <span>Encrypted wallet file (<code>.json</code>)</span>
+                <input id="import-file" type="file" accept="application/json,.json" required />
+              </label>
+              <label class="field">
+                <span>Backup password</span>
+                <div class="password-wrap">
+                  <input id="import-password" type="password" autocomplete="off" minlength="8" placeholder="Password used to encrypt the file" required />
+                  <button type="button" class="eye-btn" data-toggle-password="import-password" aria-label="Show password">Show</button>
+                </div>
+              </label>
+              <label class="field">
+                <span>Claim token (reserved names only)</span>
+                <input id="import-claim-token" type="password" autocomplete="off" spellcheck="false" />
+              </label>
+              <button id="import-submit-btn" type="submit" class="btn primary full-width">Import &amp; Enter Cyberspace</button>
+            </form>
+
+            <!-- METHOD: RECOVERY PHRASE / SECRET -->
+            <form id="signin-secret-form" class="stack hidden">
+              <div class="row-2">
+                <label class="field">
+                  <span>First name</span>
+                  <input id="secret-first" type="text" autocomplete="given-name" maxlength="64" required />
+                </label>
+                <label class="field">
+                  <span>Last name</span>
+                  <input id="secret-surname" type="text" autocomplete="family-name" maxlength="64" required />
+                </label>
+              </div>
+              <label class="field">
+                <span>Recovery phrase or wallet secret</span>
+                <textarea id="secret-input" rows="3" autocomplete="off" spellcheck="false" placeholder="Paste your recovery phrase or Solana private key" required></textarea>
+              </label>
+              <label class="field">
+                <span>New key password <span class="hint-inline">(optional, min. 8 chars)</span></span>
+                <div class="password-wrap">
+                  <input id="secret-password" type="password" autocomplete="new-password" placeholder="Encrypts keys stored on this device" />
+                  <button type="button" class="eye-btn" data-toggle-password="secret-password" aria-label="Show password">Show</button>
+                </div>
+              </label>
+              <button id="secret-submit-btn" type="submit" class="btn primary full-width">Restore &amp; Enter Cyberspace</button>
+            </form>
+          </div>
+        </div>
+
+        <!-- STATE 3: ONE-TIME BACKUP CONFIRMATION -->
+        <div id="view-backup" class="gate-view hidden">
+          <div class="stack">
+            <p class="muted">This recovery phrase restores your Identity, Pay, and Public wallets. It stays on this device — save it somewhere safe before entering.</p>
+
+            <div class="secret-box">
+              <div class="secret-box-head">
+                <span class="eyebrow">Recovery phrase</span>
+                <button id="copy-phrase-btn" type="button" class="btn small secondary">Copy phrase</button>
+              </div>
+              <p id="backup-phrase" class="mono-secret"></p>
+            </div>
+
+            <button id="backup-download-btn" type="button" class="btn secondary full-width">Download encrypted backup</button>
+
+            <details class="disclosure">
+              <summary>View individual wallet addresses &amp; keys</summary>
+              <div id="backup-wallets-list" class="stack-sm"></div>
+            </details>
+
+            <label class="checkbox-row">
+              <input id="backup-confirm-check" type="checkbox" />
+              <span>I have saved my recovery phrase or encrypted backup file.</span>
+            </label>
+
+            <button id="backup-enter-btn" type="button" class="btn primary full-width" disabled>Enter Cyberspace</button>
+          </div>
+        </div>
+
+        <footer class="gate-footer">
+          <a href="/v1">Classic Desk (v1)</a>
+          <span aria-hidden="true">·</span>
+          <a href="/classic">Legacy Full Desk</a>
+        </footer>
+      </section>
+    </main>
+  </div>
+
+  <!-- MODULAR WORKSPACE DESK -->
+  <div id="desk" class="desk hidden">
+    <header class="topbar">
+      <div class="topbar-left">
+        <span class="brand-dot live" aria-hidden="true"></span>
+        <div class="place-heading">
+          <h1 id="topbar-place">Cyberspace</h1>
+          <p id="topbar-who" class="topbar-sub"></p>
+        </div>
+      </div>
+
+      <div class="topbar-right">
+        <button id="btn-launcher" type="button" class="btn secondary small" aria-expanded="false" aria-controls="launcher-menu">Apps &amp; Plugins</button>
+        <button id="btn-reset-layout" type="button" class="btn ghost small" title="Reset all window positions">Reset layout</button>
+        <a href="/v1" class="btn ghost small">v1 Desk</a>
+        <button id="btn-leave" type="button" class="btn ghost small">Leave</button>
+      </div>
+    </header>
+
+    <div id="desktop" class="desktop" aria-label="Workspace windows"></div>
+
+    <nav id="dock" class="dock" aria-label="Open windows and plugins"></nav>
+
+    <!-- CATEGORIZED APPS & PLUGINS LAUNCHER -->
+    <aside id="launcher-menu" class="launcher hidden" role="dialog" aria-label="Apps and Plugins">
+      <div class="launcher-head">
+        <h2>Apps &amp; Plugins</h2>
+        <button id="launcher-close" type="button" class="icon-close" aria-label="Close launcher">&times;</button>
+      </div>
+      <div id="launcher-body" class="launcher-body"></div>
+    </aside>
+  </div>
+
+  <script type="module" src="/v2/app.js"></script>
+</body>
+</html>

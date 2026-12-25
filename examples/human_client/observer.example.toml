@@ -1,0 +1,35 @@
+[client]
+display_name = "Observer Human"
+identity_kind = "human"
+required_plugin_policy = "connect_read_only"
+poll_seconds = 5
+contextgate_focus_ttl_participants_seconds = 120
+contextgate_focus_ttl_room_objects_seconds = 120
+contextgate_focus_ttl_inventory_paths_seconds = 120
+contextgate_focus_ttl_requests_seconds = 120
+inbox_retention_days = 7
+outbox_retention_days = 7
+session_retention_days = 30
+manifest_retention_days = 14
+room_cache_retention_days = 14
+membership_retention_days = 14
+event_rate_limit_per_minute = 300
+host = "127.0.0.1"
+port = 9112
+
+[node]
+endpoint = "http://127.0.0.1:9101"
+
+[registry]
+endpoint = "http://127.0.0.1:9102"
+
+[relay]
+endpoint = ""
+mode = "direct"
+client_mode = "blind_single_hop"
+
+[storage]
+client_home = "."
+state_db = "state/client.sqlite"
+cache_dir = "cache"
+logs_dir = "logs"

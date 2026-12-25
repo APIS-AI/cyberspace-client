@@ -1,0 +1,1 @@
+{"private":true,"type":"module","dependencies":{"@noble/curves":"2.5.0","@noble/hashes":"2.5.0","@scure/base":"2.5.1","esbuild":"0.27.7"}}

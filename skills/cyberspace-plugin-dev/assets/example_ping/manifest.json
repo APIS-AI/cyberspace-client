@@ -1,0 +1,38 @@
+{
+  "plugin_id": "example_ping",
+  "plugin_type": "client",
+  "display_name": "Example Ping",
+  "creator_display_name": "Example Developer",
+  "version": "0.1.0",
+  "required": false,
+  "permission_requirements": [],
+  "subscribable_features": [],
+  "metadata": {
+    "commands": [
+      {
+        "command": "ping",
+        "description": "Return a local pong; no external effects."
+      }
+    ]
+  },
+  "runtime_contract": {
+    "sandbox_required": true,
+    "filesystem_access": "plugin_only",
+    "interop_mode": "engine_pipes_only",
+    "host_api_access": "declared_only",
+    "storage": {
+      "scope": "plugin",
+      "kind": "none"
+    },
+    "execution": {
+      "mode": "subprocess_json_pipe",
+      "runtime": "python",
+      "entrypoint": "main.py",
+      "arguments": [],
+      "host_api_transport": "stdio_json",
+      "network_access": "none",
+      "filesystem_write_scope": "plugin_data",
+      "timeout_seconds": 15
+    }
+  }
+}

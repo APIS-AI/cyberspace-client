@@ -1,0 +1,23 @@
+.nodes-page{max-width:1040px}
+.nodes-page #node-directory{margin:38px auto 20px}
+.node-directory{container-type:inline-size;overflow-wrap:anywhere}
+.network-art{display:flex;flex-direction:column;align-items:flex-start;justify-content:end;gap:7px;min-height:clamp(150px,40cqw,330px);padding:clamp(17px,5cqw,45px);border-radius:12px;background:linear-gradient(90deg,#08092bea,#12133491 46%,transparent),url(/assets/skyline.webp) 65% center/cover}
+.network-art strong{font-size:clamp(23px,6cqw,52px);letter-spacing:-.05em;line-height:1.1}
+.network-art div{font:600 12px monospace;color:#e2ccff;letter-spacing:1px}
+.network-art span{font-size:15px;color:#fdd7eb}
+.node-tools{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
+.node-tools input,.node-tools button{background:#141528;color:#e5deff;border:1px solid #494466;border-radius:8px;padding:10px 13px;font:inherit;cursor:pointer}
+.node-tools input{flex:1 1 145px;min-width:0;cursor:text}
+.node-tools button:hover,.node-tools button[aria-pressed=true]{background:#45346d}
+.node-results{padding:16px 4px;border-top:1px solid #393556;font-size:16px}
+.node-results p{font-size:15px;line-height:1.5;margin:5px 0;color:#b8bad4}
+.node-results article{margin:6px 0 14px;display:flex;gap:6px 18px;flex-wrap:wrap;justify-content:space-between}
+.node-results article p{width:100%}
+.node-results .online{color:#72ebda}
+@container(max-width:440px){.node-tools input{flex-basis:100%}.node-tools button{flex:1;padding:8px}.network-art div{font-size:10px}}
+@media(min-width:941px) and (max-width:1140px){header .wrap{width:95%}header nav{gap:15px}header nav .social{padding-left:14px;gap:14px}}
+.node-results article{align-items:center}
+.node-results article strong{flex:1;overflow-wrap:anywhere}
+.node-results .node-jump{display:grid;place-items:center;color:#96efdd;background:#173539;border:1px solid #377571;border-radius:10px;width:40px;height:40px;cursor:pointer}
+.node-results .node-jump:is(:hover,:focus-visible){background:#235855;border-color:#96efdd}
+.node-results .node-jump:disabled{opacity:.45;cursor:not-allowed}

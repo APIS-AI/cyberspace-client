@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cyberspace</title>
+  <link rel="stylesheet" href="/style.css?v=20261019-place" />
+</head>
+<body>
+  <div id="login-screen" class="login-screen">
+    <div class="login-box">
+      <p class="login-kicker">Cyberspace</p>
+      <h1>Come in.</h1>
+      <p class="login-copy">This machine already has a name. The door opens onto the node it knows. <a href="/">The room desk</a> is the page you can rearrange.</p>
+      <button id="login-btn" type="button">Open the door</button>
+      <div id="login-error" class="error-msg"></div>
+    </div>
+  </div>
+
+  <div id="app" class="app hidden" data-pane="here">
+    <header class="place-bar">
+      <div class="place-brand">
+        <div id="node-name" class="node-name">Disconnected</div>
+        <div id="client-status" class="client-status">No one is signed in</div>
+      </div>
+      <div class="place-actions">
+        <div class="trust-panel">
+          <span id="trust-message" class="trust-message">Trust status unknown</span>
+          <button id="trust-btn" class="ghost-btn" type="button" disabled>Trust this place</button>
+        </div>
+        <button id="house-toggle" class="ghost-btn" type="button" aria-expanded="false" aria-controls="house">More</button>
+        <button id="logout-btn" type="button" class="ghost-btn hidden">Leave</button>
+      </div>
+    </header>
+
+    <div class="pane-switch" role="tablist" aria-label="Where to look">
+      <button type="button" data-pane-target="rooms">Rooms</button>
+      <button type="button" data-pane-target="here" aria-selected="true">Here</button>
+      <button type="button" data-pane-target="people">People</button>
+    </div>
+
+    <div class="place">
+      <aside class="rail rail-left" aria-label="Rooms">
+        <div class="panel room-list-panel">
+          <div class="panel-title rooms-title">
+            Rooms
+            <span id="room-count" class="rail-subtitle">0 rooms</span>
+            <button id="create-room-btn" class="icon-btn" type="button" title="New room">+</button>
+          </div>
+          <div class="control-row room-tools">
+            <button id="refresh-btn" class="ghost-btn" type="button">Refresh</button>
+            <button id="join-btn" class="ghost-btn" type="button" disabled>Join</button>
+          </div>
+          <div id="room-list" class="room-list"></div>
+          <details class="quiet-tools">
+            <summary>Tools</summary>
+            <div id="room-extra-tools" class="control-row"></div>
+          </details>
+        </div>
+      </aside>
+
+      <main class="main-pane">
+        <div class="room-meta-panel">
+          <div class="room-heading">
+            <div id="room-title" class="feed-title">No room yet</div>
+            <div id="room-meta" class="feed-meta">Choose a room and stand in it.</div>
+          </div>
+        </div>
+        <div id="plugin-warning" class="banner hidden"></div>
+        <div id="presence-warning" class="banner hidden"></div>
+        <section class="room-scene-panel collapsed">
+          <div class="panel-title">The floor <button id="room-scene-collapse-btn" class="panel-collapse-btn" type="button" aria-label="Show the floor">▼</button></div>
+          <div id="room-scene" class="room-scene"></div>
+          <div id="room-scene-meta" class="room-scene-meta"></div>
+          <div id="participant-movement-controls" class="participant-movement-controls"></div>
+        </section>
+        <div id="message-list" class="message-list"></div>
+        <div class="composer">
+          <textarea id="message-input" placeholder="Say something" disabled></textarea>
+          <div class="composer-actions">
+            <span id="subscription-hint" class="composer-hint"></span>
+            <button id="send-btn" class="primary-btn" type="button" disabled>Say</button>
+          </div>
+        </div>
+      </main>
+
+      <aside class="rail rail-right rail-people" aria-label="People">
+        <div class="panel">
+          <div class="panel-title">With you</div>
+          <p class="people-hint">Choose someone to speak with them alone.</p>
+          <div id="participant-list" class="participant-list"></div>
+        </div>
+        <div class="panel">
+          <div class="panel-title">Friends</div>
+          <div id="friend-list" class="plugin-list"></div>
+        </div>
+        <div class="panel">
+          <div class="panel-title">Requests</div>
+          <div id="request-list" class="plugin-list"></div>
+        </div>
+      </aside>
+    </div>
+
+    <aside id="house" class="house hidden" aria-label="More about this place">
+      <div class="house-head">
+        <div class="panel-title">More</div>
+        <p class="people-hint">The rest of the place. The room stays where it was.</p>
+      </div>
+      <div class="panel">
+        <div class="panel-title">Mail</div>
+        <div class="status-stats">
+          <div class="stat-pill">Inbox <span id="inbox-count">0</span></div>
+          <div class="stat-pill">Outbox <span id="outbox-count">0</span></div>
+          <div class="stat-pill">Waiting <span id="pending-total">0</span></div>
+          <div class="stat-pill">This room <span id="pending-room">0</span></div>
+        </div>
+        <div id="node-owner-controls" class="node-owner-controls"></div>
+      </div>
+      <div class="panel">
+        <div class="panel-title">You</div>
+        <div id="profile-card" class="plugin-list"></div>
+      </div>
+      <div class="panel">
+        <div class="panel-title">Groups</div>
+        <div id="group-list" class="plugin-list"></div>
+      </div>
+      <div class="panel">
+        <div class="panel-title">Moderation</div>
+        <div id="moderation-list" class="plugin-list"></div>
+      </div>
+      <div class="panel">
+        <div class="panel-title">What you hear</div>
+        <div id="feature-list" class="feature-list"></div>
+      </div>
+      <div class="panel">
+        <div class="panel-title">Things here</div>
+        <div id="object-channel-controls" class="object-channel-controls"></div>
+        <div id="object-channel-list" class="object-channel-list"></div>
+      </div>
+      <div class="panel">
+        <div class="panel-title">Find</div>
+        <div class="control-row">
+          <input id="registry-search-input" type="text" placeholder="A name, a node, a group" />
+          <button id="registry-search-btn" class="ghost-btn" type="button">Search</button>
+        </div>
+        <div id="registry-directory" class="plugin-list"></div>
+      </div>
+      <div class="panel">
+        <div class="panel-title">Plugins</div>
+        <div id="plugin-governance" class="plugin-list"></div>
+        <div id="plugin-list" class="plugin-list"></div>
+      </div>
+      <div class="panel">
+        <div class="panel-title">Nodes you trust</div>
+        <div id="trust-list" class="trust-list"></div>
+      </div>
+    </aside>
+  </div>
+
+  <script src="/app.js?v=20261019-place"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const app = document.getElementById('app');
+      const house = document.getElementById('house');
+      const houseToggle = document.getElementById('house-toggle');
+      houseToggle?.addEventListener('click', () => {
+        const closed = house?.classList.toggle('hidden');
+        const open = closed === false;
+        houseToggle.setAttribute('aria-expanded', String(open));
+        houseToggle.textContent = open ? 'Close' : 'More';
+      });
+      document.querySelectorAll('[data-pane-target]').forEach((button) => {
+        button.addEventListener('click', () => {
+          const pane = button.getAttribute('data-pane-target') || 'here';
+          app?.setAttribute('data-pane', pane);
+          document.querySelectorAll('[data-pane-target]').forEach((item) => {
+            item.setAttribute('aria-selected', String(item === button));
+          });
+        });
+      });
+    });
+  </script>
+</body>
+</html>

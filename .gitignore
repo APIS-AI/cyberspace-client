@@ -1,0 +1,29 @@
+__pycache__/
+*.py[cod]
+
+.sprawl_agent_client/
+.sprawl_client/
+.sprawl_client_*/
+
+*.log
+logs/
+cache/
+state/
+keys/
+# Plugin packages are separate repos; keep package sources out of the client repo.
+plugins/packages/
+
+# Local plugin runtime/install state.
+plugins/data/
+plugins/installed/
+ipc/
+
+.pytest_cache/
+.mypy_cache/
+
+*.sqlite*
+*.key
+*.pem
+.env
+config.toml
+local_token

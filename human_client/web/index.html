@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Cyberspace</title>
+  <link rel="stylesheet" href="/desk/desk.css" />
+</head>
+<body>
+  <div id="gate" class="gate">
+    <div class="gate-sky" aria-hidden="true">
+      <canvas id="gate-rain" class="gate-rain"></canvas>
+      <div class="gate-stars"></div>
+      <div class="gate-stars gate-stars-far"></div>
+      <div class="gate-horizon"></div>
+      <div class="gate-grid"></div>
+    </div>
+    <section class="gate-card">
+      <p class="eyebrow">Cyberspace</p>
+      <h1>Log in</h1>
+      <div class="gate-modes">
+        <button id="mode-create" type="button" class="solid">Create</button>
+        <button id="mode-login" type="button">Log in</button>
+        <button id="mode-browser" type="button">Browser wallet</button>
+        <button id="mode-import" type="button">Import</button>
+      </div>
+      <form id="wallet-form" class="gate-form">
+        <label id="saved-login-label" class="hidden">Saved login
+          <select id="saved-login">
+            <option value="">Choose a saved login</option>
+          </select>
+        </label>
+        <label id="name-label">First name
+          <input id="first-name" name="first_name" autocomplete="given-name" maxlength="64" required />
+        </label>
+        <label id="surname-choice-label">Last name
+          <select id="surname-choice" name="surname_choice" size="8" required>
+            <option value="">Choose a last name</option>
+          </select>
+        </label>
+        <label id="surname-label" class="hidden">Last name
+          <input id="surname-text" name="surname" autocomplete="family-name" maxlength="64" />
+        </label>
+        <label id="key-password-label">Key password
+          <input id="key-password" name="key_password" type="password" autocomplete="new-password" />
+        </label>
+        <label id="save-password-label" class="gate-check">
+          <input id="save-password" type="checkbox" />
+          Save password on this browser
+        </label>
+        <label id="key-password-confirm-label">Confirm key password
+          <input id="key-password-confirm" type="password" autocomplete="new-password" />
+        </label>
+        <label id="secret-label" class="hidden">Wallet secret or recovery phrase
+          <textarea id="wallet-secret" autocomplete="off" spellcheck="false" rows="3"></textarea>
+        </label>
+        <label id="import-file-label" class="hidden">Encrypted wallet file
+          <input id="wallet-file" type="file" accept="application/json,.json" />
+        </label>
+        <label id="import-password-label" class="hidden">Password
+          <input id="import-password" type="password" autocomplete="off" minlength="8" />
+        </label>
+        <label id="claim-token-label">Claim token (reserved names only)
+          <input id="claim-token" type="password" autocomplete="off" spellcheck="false" />
+        </label>
+        <button id="wallet-submit" type="submit" class="solid">Create wallets</button>
+      </form>
+      <div id="export-row" class="gate-form hidden">
+        <label>Key password
+          <input id="export-password" type="password" autocomplete="new-password" minlength="8" />
+        </label>
+        <button id="export-wallets" type="button">Export encrypted wallets</button>
+      </div>
+      <p id="browser-note" class="hidden">No browser wallet is installed. Install Phantom or Solflare, or create a wallet here.</p>
+      <div id="wallet-secrets" class="wallet-secrets hidden"></div>
+      <!-- Open the land uses the identity key this client holds. A browser wallet signs in on its own. -->
+      <div id="land-row" class="land-row hidden">
+        <label>Node
+          <input id="node-endpoint" name="node_endpoint" placeholder="This machine" autocomplete="off" />
+        </label>
+        <label>Key password
+          <input id="land-password" type="password" autocomplete="current-password" />
+        </label>
+        <button id="open-room" type="button">Open the land</button>
+        <button id="protect-wallets" type="button">Encrypt stored keys</button>
+      </div>
+      <p id="gate-error" class="gate-error" role="alert"></p>
+      <p class="gate-alt"><a href="/classic">The older full desk</a></p>
+    </section>
+  </div>
+
+  <div id="desk" class="desk hidden">
+    <header class="top">
+      <div>
+        <p class="eyebrow">Cyberspace</p>
+        <h1 id="room-name">Choose a parcel</h1>
+        <p id="who" class="who"></p>
+      </div>
+      <div class="top-actions">
+        <a href="/classic">Older desk</a>
+        <button id="reset-windows" type="button" class="quiet">Reset windows</button>
+        <button id="leave" type="button" class="quiet">Leave</button>
+      </div>
+    </header>
+    <div id="desktop" class="desktop" aria-label="Windows"></div>
+    <div id="dock" class="dock" aria-label="Window list"></div>
+  </div>
+
+  <script type="module" src="/desk/desk.js"></script>
+</body>
+</html>
