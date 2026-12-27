@@ -118,7 +118,7 @@ def run(post: bool = False) -> None:
     if not flagged:
         report = "[NAME REVIEW] All identity and node names passed review. No flags."
     else:
-        lines = ["[NAME REVIEW] Flagged names for Chad's review:\n"]
+        lines = ["[NAME REVIEW] Flagged names for review:\n"]
         for item in flagged:
             lines.append(f"  {item['type'].upper()} — \"{item['name']}\" ({item['id'][:8]})")
             for f in item["flags"]:

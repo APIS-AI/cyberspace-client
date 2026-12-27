@@ -2,8 +2,8 @@
 set -euo pipefail
 
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-NAME="${1:-cyberspace-gpt}"
-PROFILE="${2:-gpt}"
+NAME="${1:-cyberspace}"
+PROFILE="${2:-cyberspace}"
 CONFIG_PATH="${3:-$HOME/.cyberspace/identities/$PROFILE/config.toml}"
 
 codex mcp remove "$NAME" >/dev/null 2>&1 || true

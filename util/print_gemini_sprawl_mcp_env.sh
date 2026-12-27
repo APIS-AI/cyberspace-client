@@ -2,7 +2,7 @@
 set -euo pipefail
 
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-PROFILE="${1:-gpt}"
+PROFILE="${1:-cyberspace}"
 CONFIG_PATH="${2:-$HOME/.cyberspace/identities/$PROFILE/config.toml}"
 SERVER_PATH="$REPO_ROOT/src/sprawl_agent_mcp_server.py"
 

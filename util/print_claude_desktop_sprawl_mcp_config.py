@@ -16,7 +16,7 @@ def main() -> int:
         description="Print a Claude-style mcpServers config block for the standalone Cyberspace MCP server."
     )
     parser.add_argument("--name", default="cyberspace", help="MCP server name to emit")
-    parser.add_argument("--profile", default="gpt", help="Cyberspace profile name")
+    parser.add_argument("--profile", default="cyberspace", help="Cyberspace profile name")
     parser.add_argument("--config-path", help="Explicit Cyberspace config path")
     args = parser.parse_args()
 

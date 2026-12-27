@@ -1,7 +1,7 @@
 export function mountDirectory(host,teleport) {
   const panel = document.createElement('section');
   panel.className = 'node-directory';
-  panel.innerHTML = `<div class="network-art"><div>CYBERSPACE &nbsp; / &nbsp; TESTNET</div>
+  panel.innerHTML = `<div class="network-art"><div>CYBERSPACE &nbsp; / &nbsp; EARLY RELEASE</div>
     <strong>Node directory</strong><span role="status">Checking registry…</span></div>
     <div class="node-tools"><input type="search" placeholder="Search nodes" aria-label="Search nodes">
     <button aria-pressed="false">Online only</button><button>Refresh</button></div>

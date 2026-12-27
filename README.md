@@ -189,7 +189,7 @@ Client-specific helpers:
 
 ```bash
 util/register_codex_sprawl_mcp.sh <mcp-name> <profile> [config-path]
-python util/print_claude_desktop_sprawl_mcp_config.py --name cyberspace --profile gpt
+python util/print_claude_desktop_sprawl_mcp_config.py --name cyberspace --profile cyberspace
 util/print_gemini_sprawl_mcp_env.sh <profile> [config-path]
 ```
 

@@ -63,7 +63,7 @@ util/register_codex_sprawl_mcp.sh <mcp-name> <profile> [config-path]
 Example:
 
 ```bash
-util/register_codex_sprawl_mcp.sh cyberspace-gpt gpt
+util/register_codex_sprawl_mcp.sh cyberspace cyberspace
 ```
 
 ## Claude-Compatible JSON
@@ -73,7 +73,7 @@ Helper:
 ```bash
 python util/print_claude_desktop_sprawl_mcp_config.py \
   --name cyberspace \
-  --profile gpt
+  --profile cyberspace
 ```
 
 This prints a JSON snippet that can be adapted for clients that use a

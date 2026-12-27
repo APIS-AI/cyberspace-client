@@ -17,7 +17,7 @@ from urllib.parse import urlsplit
 from sprawl_human_accounts import HumanAccounts
 from sprawl_light_client_bootstrap import load_config, resolve_paths
 
-# Agent-first travel catalog (Chad, 2026-12-14): a resident token may use these
+# Agent-first travel catalog (2026-12-14): a resident token may use these
 # the same way a human account does. requires_auth means the caller still needs a
 # grant; the note and persistent fields are here so an audit sees them without
 # reading the runtime. set_login_node keeps the current place by default.
@@ -486,7 +486,7 @@ def install_http_auth(app, config_path, *, browser=False):
         if browser and request.method == "GET" and path == "/registry/surnames/available":
             return await call_next(request)
         # Saved logins are local inventory (canonical names + Solana addresses): loopback
-        # callers only, the same perimeter as the desk page itself (Chad, 2026-12-14).
+        # callers only, the same perimeter as the desk page itself (2026-12-14).
         if browser and request.method == "GET" and path == "/account/wallet/saved" and _loopback(request):
             return await call_next(request)
         if browser and request.method == "POST" and path in {

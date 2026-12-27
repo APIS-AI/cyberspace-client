@@ -17126,7 +17126,7 @@ class SprawlLightClientRuntime:
         if room_id:
             self._ensure_room_event_visibility(room_id)
         where, params = self._build_inbox_where_clause(room_id=room_id, event_kinds=event_kinds)
-        # pending_total is session-scoped too (Chad, 2026-12-12): raw unconsumed
+        # pending_total is session-scoped too (2026-12-12): raw unconsumed
         # rows from before this session connected are backlog noise, not work.
         # Same baseline as pending_matching, just without the room/kind filters.
         total_where, total_params = self._build_inbox_where_clause()
