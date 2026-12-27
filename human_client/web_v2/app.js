@@ -1,5 +1,6 @@
 import { useResident } from '/v2/profile.js';
 import '/v2/i18n.js';
+import { openSettingsRoute, registerSettings } from '/v2/settings.js';
 import { command, getAccountSession } from '/v2/api.js';
 import { refreshOwnerSettings, clearOwnerSettings } from '/desk/modules/owner_settings.js';
 import { createGate } from '/v2/gate.js';
@@ -186,6 +187,7 @@ wm.register({ ...search, category: 'social', description: 'Search people, nodes,
 wm.register({ ...groups, category: 'social', description: 'Local and network groups.' });
 wm.register({ ...moderation, category: 'social', description: 'Mute, kick, ban, and entry rules.' });
 wm.register({ ...trust, category: 'social', description: 'Trusted nodes remembered by this client.' });
+registerSettings(wm);
 
 function panelFocused(id) {
   const active = document.activeElement;
@@ -579,6 +581,7 @@ export async function enterDesk(status, configureWorkspace = null) {
     document.getElementById('launcher-body'),
     ctx,
   );
+  openSettingsRoute();
   if (status?.registryOnly) return;
   if (localStudio) {
     const destination = new URLSearchParams(location.hash.slice(1)).get('teleport');
