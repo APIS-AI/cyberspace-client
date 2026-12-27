@@ -1,3 +1,5 @@
+import { useResident } from '/v2/profile.js';
+import '/v2/i18n.js';
 import { command, getAccountSession } from '/v2/api.js';
 import { refreshOwnerSettings, clearOwnerSettings } from '/desk/modules/owner_settings.js';
 import { createGate } from '/v2/gate.js';
@@ -233,6 +235,7 @@ function adoptSession(next) {
   const priorNames = Array.isArray(prior.available_last_names) ? prior.available_last_names : [];
   if (!nextNames.length && priorNames.length) merged.available_last_names = priorNames;
   state.session = merged;
+  useResident(merged.identity_id);
 }
 
 function paintWho() {
@@ -669,6 +672,7 @@ async function leave() {
   state.viewer = null;
   state.moderationErrorNote = '';
   state.session = null;
+  useResident(null);
   deskEl.classList.add('hidden');
   launcherMenu.classList.add('hidden');
   const account = await getAccountSession();
